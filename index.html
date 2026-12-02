@@ -59,8 +59,22 @@ p{margin:0}
 .mapbox{position:relative;overflow:hidden}
 .mapbox svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .panel{position:relative;z-index:1;background:var(--panel);border:1.5px solid var(--ink);box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 14%,transparent);padding:clamp(24px,3vw,38px)}
-.panel .lead{margin-top:16px}
-.panel h1 span{display:block;font-size:.5em;letter-spacing:-.01em;margin-top:12px;line-height:1.2;color:var(--ct)}
+.panel .lead{margin-top:18px}
+.id{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.avatar{display:block;width:124px;height:124px;border-radius:50%;object-fit:cover;border:3px solid var(--panel);box-shadow:0 0 0 1.5px var(--ink),0 10px 24px -12px color-mix(in srgb,var(--ink) 60%,transparent)}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px;align-items:center;margin-bottom:56px}
+.photo{margin:0;position:relative;max-width:420px}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1.5px solid var(--ink);box-shadow:10px 10px 0 color-mix(in srgb,var(--ct) 30%,transparent)}
+.photo figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
+.bio{display:grid;gap:16px;align-content:center}
+.bio .lead{color:var(--ink)}
+.bio p:not(.lead){color:var(--muted)}
+.refs{margin-top:12px;padding-top:20px;border-top:1px solid var(--rule)}
+.refs p{font-size:14px;color:var(--muted);margin-bottom:12px}
+.refs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 0}
+.refs li{font-weight:800;font-size:clamp(20px,2.2vw,27px);letter-spacing:-.02em;padding:0 22px;border-left:1px solid var(--rule);line-height:1.1}
+.refs li:first-child{padding-left:0;border-left:0}
+.role{font-weight:800;font-size:clamp(20px,1.9vw,26px);line-height:1.2;letter-spacing:-.01em;color:var(--ct);margin-top:20px;text-wrap:balance}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .legend{list-style:none;margin:28px 0 0;padding:20px 0 0;border-top:1px solid var(--rule);display:grid;gap:12px;font-size:15.5px}
 .legend li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center}
@@ -151,9 +165,9 @@ p{margin:0}
 .legal p+p{margin-top:8px}
 footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding:22px max(5vw,16px);border-top:1px solid var(--rule);font-size:14.5px;color:var(--muted)}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
-@media(max-width:900px){.head,.two,.cv{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.path::before{display:none}}
+@media(max-width:900px){.head,.two,.cv,.about{grid-template-columns:minmax(0,1fr)}.photo{max-width:340px}.path{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.path::before{display:none}}
 @media(max-width:700px){.offers{grid-template-columns:minmax(0,1fr)}.job,.rows li{grid-template-columns:minmax(0,1fr)}.seg{font-size:13px;padding:0 6px}.ticks span:nth-child(even){display:none}}
-@media(max-width:520px){.path{grid-template-columns:minmax(0,1fr)}.cl li{grid-template-columns:minmax(0,1fr);gap:2px}.seg.ob{font-size:0}}
+@media(max-width:520px){.avatar{width:92px;height:92px}.id{gap:16px}.refs li{padding:0 14px}.path{grid-template-columns:minmax(0,1fr)}.cl li{grid-template-columns:minmax(0,1fr);gap:2px}.seg.ob{font-size:0}}
 </style>
 </head>
 <body>
@@ -173,7 +187,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
 <main id="top">
 <section class="hero" aria-labelledby="titre">
   <div class="panel">
-    <h1 id="titre">Redouane Zineddine<span>Conseil en stratégie, business plan et performance financière</span></h1>
+    <div class="id">
+      <img class="avatar" src="redouane-zineddine-avatar.jpg" width="140" height="140" alt="Portrait de Redouane Zineddine" fetchpriority="high">
+      <h1 id="titre">Redouane Zineddine</h1>
+    </div>
+    <p class="role">Conseil en stratégie, business plan et performance financière</p>
     <p class="lead">Consultant indépendant, j'accompagne les dirigeants et les directions financières du plan stratégique jusqu'au modèle financier, puis aux tableaux de bord qui permettent de le piloter.</p>
     <div class="ctas">
       <a class="btn solid" href="#contact">Parler de votre projet</a>
@@ -295,9 +313,20 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
 
 <section id="parcours" class="band alt" aria-labelledby="t-parcours">
   <div class="wrap">
-    <div class="head">
-      <h2 id="t-parcours">Plus de neuf ans entre audit, transactions et direction de la stratégie</h2>
-      <p class="lead">Une double lecture utile aux dirigeants : celle de l'auditeur qui challenge un business plan, et celle du responsable de la stratégie qui doit le construire et le défendre.</p>
+    <div class="about">
+      <figure class="photo">
+        <img src="redouane-zineddine-portrait.jpg" width="720" height="900" alt="Redouane Zineddine, consultant en stratégie et finance" loading="lazy">
+      </figure>
+      <div class="bio">
+        <h2 id="t-parcours">Plus de neuf ans entre audit, transactions et direction de la stratégie</h2>
+        <p class="lead">Une double lecture utile aux dirigeants : celle de l'auditeur qui challenge un business plan, et celle du responsable de la stratégie qui doit le construire et le défendre.</p>
+        <p>Diplômé de KEDGE Business School et de l'ENCG Settat, j'ai passé quatre ans chez EY en audit et transaction services, à examiner les business plans de groupes, de fonds d'investissement et de startups. J'ai ensuite été Strategic Plan Manager chez Orange Bank, en charge du plan stratégique, des modèles financiers et des projets M&amp;A, jusqu'aux présentations en comité d'audit et en conseil d'administration.</p>
+        <p>Depuis 2026, je mets ces deux expériences au service des dirigeants, en indépendant : la rigueur de l'auditeur pour fiabiliser les chiffres, et la vision du stratège pour en tirer des décisions.</p>
+        <div class="refs">
+          <p>Parcours en cabinet et en entreprise</p>
+          <ul><li>EY</li><li>Orange Bank</li><li>KPMG</li><li>BNP Paribas</li></ul>
+        </div>
+      </div>
     </div>
     <div class="time" aria-label="Frise chronologique du parcours, de 2016 à 2026">
       <div class="track">
@@ -341,7 +370,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
         </div>
       </div>
       <div class="side">
-        <div><h3>Formation</h3><ul><li>KEDGE Business School, Programme Grande École</li><li>ENCG Settat, master en finance</li><li>CFA Institute, candidat au niveau II</li></ul></div>
+        <div><h3>Formation</h3><ul><li>KEDGE Business School, Programme Grande École</li><li>ENCG Settat, master en finance</li><li>Niveau I du programme CFA validé</li></ul></div>
         <div><h3>Langues</h3><p>Français et arabe (langues maternelles), anglais courant (TOEIC 945).</p></div>
         <div><h3>Outils</h3><p>Excel et modélisation avancée, PowerPoint, Capital IQ.</p></div>
       </div>
